@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Lead {
+  id              Int      @id @default(autoincrement())
+  
+  // Company Details
+  companyName      String?  
+  contactPerson    String?  
+  companyAddress   String?  
+  website          String?   // Naya column website k liye
+  
+  // Search Info
+  category         String?  
+  country          String?
+  city             String?
+  email            String?   
+  phone            String?   // @unique hata diya taake khali numbers par error na aye
+  
+  // Status & Tracking
+  status           String    @default("pending") // pending, sent_wa, sent_email
+  lastSentAt       DateTime? 
+  notes            String?   
+  
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt 
+}
+
+model MessageTemplate {
+  id      Int    @id @default(1) 
+  content String @db.Text
+}
