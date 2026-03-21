@@ -20,7 +20,7 @@ model Lead {
   category         String?  
   country          String?
   city             String?
-  email            String?   
+  email           String?  @unique  
   phone            String?   // @unique hata diya taake khali numbers par error na aye
   
   // Status & Tracking
